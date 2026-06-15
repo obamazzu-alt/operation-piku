@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operation Piku 😎</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+overflow:hidden;
+background:#000;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+#batman{
+position:absolute;
+top:50px;
+left:-300px;
+width:250px;
+animation:fly 5s forwards;
+}
+
+@keyframes fly{
+from{left:-300px;}
+to{left:40%;}
+}
+
+#bomb{
+position:absolute;
+top:180px;
+font-size:60px;
+display:none;
+animation:drop 2s forwards;
+}
+
+@keyframes drop{
+from{top:180px;}
+to{top:60%;}
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:spread 4s linear forwards;
+}
+
+@keyframes spread{
+0%{
+opacity:1;
+transform:translate(0,0) scale(1);
+}
+100%{
+opacity:0;
+transform:
+translate(var(--x),var(--y))
+scale(2);
+}
+}
+
+#popup{
+display:none;
+background:white;
+color:black;
+padding:25px;
+border-radius:20px;
+width:85%;
+max-width:400px;
+box-shadow:0 0 25px hotpink;
+z-index:100;
+}
+
+button{
+padding:12px 20px;
+margin:8px;
+border:none;
+border-radius:25px;
+background:#ff4d88;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+#final{
+display:none;
+font-size:22px;
+}
+</style>
+</head>
+
+<body>
+
+<img src="batman.png" id="batman">
+
+<div id="bomb">💣❤️</div>
+
+<div id="popup">
+
+<h2>Oii Pro Player 😎</h2>
+
+<p>
+Aaj se game pe aa jaiyoo 🎮<br><br>
+
+Nhi to bht marungi 😤😂<br><br>
+
+Aur haan...<br><br>
+
+Sorry hnn 🥺❤️
+</p>
+
+<button onclick="accepted()">
+YES 😎
+</button>
+
+<button id="noBtn" onclick="noClick()">
+NO 🤨
+</button>
+
+</div>
+
+<div id="final">
+
+<h1>🎉 Mission Complete 🎉</h1>
+
+<p>
+Piku Has Accepted The Request 😎<br><br>
+
+Friendship Status: ✅ Active<br>
+Game Status: 🎮 Join Soon<br>
+Sorry Status: 🥺 Accepted
+</p>
+
+</div>
+
+<script>
+
+setTimeout(()=>{
+document.getElementById("bomb").style.display="block";
+},5000);
+
+setTimeout(()=>{
+explode();
+},7000);
+
+function explode(){
+
+document.getElementById("bomb").style.display="none";
+
+for(let i=0;i<100;i++){
+
+let h=document.createElement("div");
+
+h.innerHTML="❤️";
+
+h.className="heart";
+
+h.style.left="50%";
+h.style.top="50%";
+
+h.style.setProperty(
+"--x",
+(Math.random()*1200-600)+"px"
+);
+
+h.style.setProperty(
+"--y",
+(Math.random()*800-400)+"px"
+);
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},4000);
+
+}
+
+setTimeout(()=>{
+document.getElementById("popup").style.display="block";
+},1000);
+
+}
+
+function noClick(){
+
+document.getElementById("popup").innerHTML=`
+
+<h2>⚠️ ERROR 404 ⚠️</h2>
+
+<p>
+
+Chal Htt Noobda 🤣<br><br>
+
+Bada aaya NO pe click karne wala 😤<br><br>
+
+System ne tera NO reject kar diya 😂
+
+</p>
+
+<button onclick="accepted()">
+YES 😎
+</button>
+
+<button onclick="accepted()">
+YES 😂
+</button>
+
+`;
+
+}
+
+function accepted(){
+
+document.getElementById("popup").style.display="none";
+
+document.getElementById("final").style.display="block";
+
+}
+</script>
+
+</body>
+</html>
